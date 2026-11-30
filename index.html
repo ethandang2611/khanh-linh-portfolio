@@ -530,7 +530,9 @@ function fmt(el, v){const d=+(el.dataset.dec||0);return (el.dataset.pre||'')+v.t
 document.querySelectorAll('[data-count]').forEach(el=>{
   const end=+el.dataset.count; if(reduce){el.textContent=fmt(el,end);return;}
   const o={v:0}; el.textContent=fmt(el,0);
-  ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:.9,ease:'power3.out',onUpdate:()=>el.textContent=fmt(el,o.v)})});
+  const run=()=>gsap.to(o,{v:end,duration:.9,ease:'power3.out',onUpdate:()=>el.textContent=fmt(el,o.v)});
+  if(el.closest('.hero')){gsap.delayedCall(.7,run);return;}
+  ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:run});
 });
 
 if(!reduce){
